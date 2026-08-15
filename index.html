@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Based Budget — redirecting…</title>
+  </head>
+  <body>
+    <p>Redirecting back to Based Budget…</p>
+    <script>
+      // Plaid requires an HTTPS redirect_uri for OAuth; it can't redirect
+      // directly to a custom URI scheme. This page's only job is to bounce
+      // the browser from here to based://oauth-callback, carrying along
+      // whatever query string Plaid appended (oauth_state_id, etc), so the
+      // desktop app (registered as the based:// protocol handler) can catch
+      // it and resume the Plaid Link flow.
+      window.location.href = 'based://oauth-callback' + window.location.search
+    </script>
+  </body>
+</html>
